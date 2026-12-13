@@ -429,6 +429,9 @@ bool GridField::IsInsideBlockImpl(const Vec3& pos, const Vec3& start, const Vec3
 
 void GridField::UpdateFloatEffect()
 {
+	if (m_floatEffect.empty())
+		return;
+
 	if (GameState::GetInstance()->IsBlockTransparent())
 	{
 		HideFloatEffect();
