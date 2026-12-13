@@ -1,11 +1,11 @@
-#include "InputManager.h"
+ï»¿#include "InputManager.h"
 
 std::array<InputSystem, static_cast<size_t>(InputBindType::MAX_COUNT)> InputManager::m_inputSystems;
 InputBindType InputManager::m_currentBindType = InputBindType::GAMEPLAY;
 
 void InputManager::Init()
 {
-	// ƒQ[ƒ€ƒvƒŒƒC—p“ü—ÍƒVƒXƒeƒ€‰Šú‰»
+	// ã‚²ãƒ¼ãƒ ãƒ—ãƒ¬ã‚¤ç”¨å…¥åŠ›ã‚·ã‚¹ãƒ†ãƒ åˆæœŸåŒ–
 	{
 		InputSystem& system = m_inputSystems[static_cast<size_t>(InputBindType::GAMEPLAY)];
 
@@ -18,28 +18,29 @@ void InputManager::Init()
 		system.CreateButtonAction("Menu"_hash);
 		system.CreateButtonAction("LockRotation"_hash);
 		system.CreateButtonAction("ChangeBlockTransparency"_hash);
-		system.CreateButtonAction("Result"_hash);
 		system.CreateButtonAction("ResultSelect"_hash);
 		system.CreateAxisAction("Move"_hash);
 		system.CreateAxisAction("CameraMove"_hash);
 
-		system.BindKey("RotateBlockLeft"_hash, KeyCode::U);
-		system.BindKey("RotateBlockRight"_hash, KeyCode::O);
+		// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰æ“ä½œ
+		system.BindKey("RotateBlockLeft"_hash, KeyCode::Q);
+		system.BindKey("RotateBlockRight"_hash, KeyCode::E);
+		system.BindKey("PlaceAndRemove"_hash, KeyCode::MOUSE_LEFT);
 		system.BindKey("PlaceAndRemove"_hash, KeyCode::SPACE);
-		system.BindKey("Up"_hash, KeyCode::E);
-		system.BindKey("Down"_hash, KeyCode::Q);
 		system.BindKey("Clear"_hash, KeyCode::X);
 		system.BindKey("Clear"_hash, KeyCode::ENTER);
 		system.BindKey("Menu"_hash, KeyCode::ESC);
-		system.BindKey("LockRotation"_hash, KeyCode::SHIFT);
-		system.BindKey("ChangeBlockTransparency"_hash, KeyCode::R);
-		system.BindKey("Result"_hash, KeyCode::P);
+		system.BindKey("LockRotation"_hash, KeyCode::MOUSE_RIGHT);
+		system.BindKey("ChangeBlockTransparency"_hash, KeyCode::SHIFT);
 		system.BindKey("ResultSelect"_hash, KeyCode::ENTER);
 		system.BindKey("ResultSelect"_hash, KeyCode::SPACE);
+		system.BindKey("ResultSelect"_hash, KeyCode::MOUSE_LEFT);
 
 		system.BindVectorKeys("Move"_hash, KeyCode::W, KeyCode::S, KeyCode::A, KeyCode::D);
-		system.BindVectorKeys("CameraMove"_hash, KeyCode::I, KeyCode::K, KeyCode::J, KeyCode::L);
+		system.BindMouseDelta("CameraMove"_hash);
 
+
+		// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼æ“ä½œ
 		system.BindPadButton("RotateBlockLeft"_hash, PadCode::LEFT_SHOULDER);
 		system.BindPadButton("RotateBlockRight"_hash, PadCode::RIGHT_SHOULDER);
 		system.BindPadButton("PlaceAndRemove"_hash, PadCode::B);
@@ -55,11 +56,10 @@ void InputManager::Init()
 		system.BindPadStick("CameraMove"_hash, StickCode::RIGHT);
 	}
 
-	// UI‘€ì—p“ü—ÍƒVƒXƒeƒ€‰Šú‰»
+	// UIæ“ä½œç”¨å…¥åŠ›ã‚·ã‚¹ãƒ†ãƒ åˆæœŸåŒ–
 	{
 		InputSystem& system = m_inputSystems[static_cast<size_t>(InputBindType::UI)];
 
-		system.CreateButtonAction("MenuBack"_hash);
 		system.CreateButtonAction("MenuUp"_hash);
 		system.CreateButtonAction("MenuDown"_hash);
 		system.CreateButtonAction("MenuLeft"_hash);
@@ -78,9 +78,9 @@ void InputManager::Init()
 		system.BindKey("MenuRight"_hash, KeyCode::D);
 		system.BindKey("MenuInteract"_hash, KeyCode::ENTER);
 		system.BindKey("MenuInteract"_hash, KeyCode::SPACE);
+		system.BindKey("MenuInteract"_hash, KeyCode::MOUSE_LEFT);
 		system.BindKey("MenuClose"_hash, KeyCode::ESC);
 
-		system.BindPadButton("MenuBack"_hash, PadCode::A);
 		system.BindPadButton("MenuUp"_hash, PadCode::UP);
 		system.BindPadButton("MenuDown"_hash, PadCode::DOWN);
 		system.BindPadButton("MenuLeft"_hash, PadCode::LEFT);
