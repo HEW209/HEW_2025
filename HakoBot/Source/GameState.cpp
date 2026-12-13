@@ -55,6 +55,7 @@ void GameState::Update()
 		SoundManager::StopBGM();
 		m_timerActive = false;
 		m_isClearEnter = true;
+		m_isBlockTransparent = false;
 	}
 		
 
